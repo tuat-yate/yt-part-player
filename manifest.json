@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "YT Part Player",
+  "version": "0.1.0",
+  "description": "YouTubeの特定の動画で、指定した区間だけを再生する拡張機能。区間設定は端末間で同期されます。",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["src/storage.js", "src/content.js"],
+      "css": ["src/panel.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options/options.html",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

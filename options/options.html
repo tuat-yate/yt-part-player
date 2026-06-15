@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YT Part Player - 設定</title>
+    <style>
+      body {
+        font-family: "Roboto", "Noto Sans JP", Arial, sans-serif;
+        max-width: 720px;
+        margin: 24px auto;
+        padding: 0 16px;
+        color: #0f0f0f;
+      }
+      h1 {
+        font-size: 20px;
+      }
+      h2 {
+        font-size: 15px;
+        margin-top: 28px;
+      }
+      .toolbar {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        flex-wrap: wrap;
+        margin-bottom: 12px;
+      }
+      button,
+      select {
+        padding: 7px 14px;
+        border: 1px solid rgba(0, 0, 0, 0.2);
+        border-radius: 18px;
+        background: #fff;
+        font-size: 13px;
+        cursor: pointer;
+      }
+      button.primary {
+        background: #065fd4;
+        color: #fff;
+        border-color: transparent;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 8px 6px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+      }
+      th {
+        color: #606060;
+        font-weight: 600;
+      }
+      a.vid {
+        color: #065fd4;
+        text-decoration: none;
+      }
+      .muted {
+        color: #909090;
+      }
+      .status {
+        margin-left: 8px;
+        font-size: 13px;
+      }
+      .status.ok {
+        color: #2ba640;
+      }
+      .status.error {
+        color: #cc0000;
+      }
+      #file {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>⏱ YT Part Player 設定</h1>
+
+    <h2>インポート / エクスポート</h2>
+    <div class="toolbar">
+      <button id="export" class="primary">エクスポート (JSON)</button>
+      <select id="import-mode" title="インポート時の競合方針">
+        <option value="merge-import">マージ（インポート優先）</option>
+        <option value="merge-existing">マージ（既存優先）</option>
+        <option value="replace">全置換</option>
+      </select>
+      <button id="import">インポート</button>
+      <input type="file" id="file" accept="application/json,.json" />
+      <span id="io-status" class="status"></span>
+    </div>
+
+    <h2>登録済みの動画</h2>
+    <div class="toolbar">
+      <span id="count" class="muted"></span>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>動画</th>
+          <th>開始</th>
+          <th>終了</th>
+          <th>有効</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+
+    <script src="../src/storage.js"></script>
+    <script src="options.js"></script>
+  </body>
+</html>
